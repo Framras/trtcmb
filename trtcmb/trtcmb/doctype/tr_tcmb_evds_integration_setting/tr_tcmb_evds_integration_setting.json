@@ -8,6 +8,8 @@
   ],
   "fields": [
     {
+      "default": "https://evds3.tcmb.gov.tr/igmevdsms-dis",
+      "description": "EVDS3 web service root",
       "fieldname": "service_path",
       "fieldtype": "Data",
       "in_list_view": 1,
@@ -17,7 +19,7 @@
   "actions": [],
   "issingle": 1,
   "links": [],
-  "modified": "2019-11-27 16:58:17.219323",
+  "modified": "2026-12-01 12:00:00.000000",
   "modified_by": "Administrator",
   "module": "Trtcmb",
   "name": "TR TCMB EVDS Integration Setting",

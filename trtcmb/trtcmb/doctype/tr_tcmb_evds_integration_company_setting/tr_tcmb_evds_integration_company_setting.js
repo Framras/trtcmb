@@ -13,7 +13,7 @@ frappe.ui.form.on("TR TCMB EVDS Integration Company Setting", {
 				freeze_message: __("Queueing TCMB exchange rate import..."),
 				callback: function () {
 					frappe.show_alert({
-						message: __("TCMB import started in 5-day batches in the background."),
+						message: __("TCMB import started in the background."),
 						indicator: "green",
 					});
 				},
