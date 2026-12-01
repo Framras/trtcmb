@@ -1,7 +1,7 @@
 import frappe
 from frappe import _
 
-from trtcmb.TCMBConnection import TCMBConnection
+from trtcmb.importer import RateImporter
 
 
 @frappe.whitelist()
@@ -11,25 +11,18 @@ def initiate_currency_exchange_rates(company: str | None = None):
     if not company:
         frappe.throw(_("Select a company before initiating TCMB EVDS integration."))
 
-    enqueue_currency_exchange_import(
-        company,
-        incremental=False,
-        job_id=f"trtcmb-import-{frappe.scrub(company)}",
-        after_commit=True,
+    enqueue_import(
+        company, incremental=False, job_id=f"trtcmb-import-{frappe.scrub(company)}", after_commit=True
     )
     frappe.msgprint(
-        _("TCMB exchange rates are being imported in 5-day batches in the background."),
-        alert=True,
-        indicator="blue",
+        _("TCMB exchange rates are being imported in the background."), alert=True, indicator="blue"
     )
     return "queued"
 
 
-def enqueue_currency_exchange_import(
-    company: str, *, incremental: bool, job_id: str, after_commit: bool
-) -> None:
+def enqueue_import(company: str, *, incremental: bool, job_id: str, after_commit: bool) -> None:
     frappe.enqueue(
-        run_currency_exchange_import,
+        run_import,
         queue="long",
         timeout=3600,
         company=company,
@@ -40,5 +33,10 @@ def enqueue_currency_exchange_import(
     )
 
 
-def run_currency_exchange_import(company: str, incremental: bool = False):
-    TCMBConnection(company=company).get_exchange_rates_for_enabled_currencies(incremental=incremental)
+def run_import(company: str, incremental: bool = False):
+    return RateImporter(company).run(incremental=incremental)
+
+
+# Jobs queued by v16.1.0 and earlier still name these.
+enqueue_currency_exchange_import = enqueue_import
+run_currency_exchange_import = run_import
